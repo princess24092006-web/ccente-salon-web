@@ -83,14 +83,34 @@ function isValidDni(rawDni) {
   return true;
 }
 
+function buildLoginIdentifierConditions(columns) {
+  const availableColumns = new Set(columns);
+  const emailConditions = ['email', 'correo']
+    .filter((column) => availableColumns.has(column))
+    .map((column) => `LOWER(BTRIM(COALESCE(u.${column}::text, ''))) = LOWER($1)`);
+  const phoneConditions = ['telefono', 'celular']
+    .filter((column) => availableColumns.has(column))
+    .map((column) => `BTRIM(COALESCE(u.${column}::text, '')) = $1`);
+
+  return [...emailConditions, ...phoneConditions];
+}
+
+async function verifyStoredPassword(password, user) {
+  const storedPassword = (user.password_hash || user.password || '').toString();
+  if (/^\$2[aby]\$/.test(storedPassword)) {
+    return bcrypt.compare(password, storedPassword);
+  }
+  return password === storedPassword;
+}
+
 function sanitizeUser(row) {
   const nombreCompleto = (row.nombre_completo || '').toString().trim();
   return {
     id: row.id,
     nombre_completo: nombreCompleto,
     nombre: nombreCompleto,
-    email: row.email || '',
-    telefono: row.telefono || '',
+    email: row.email || row.correo || '',
+    telefono: row.telefono || row.celular || '',
     dni: row.dni || '',
     rol: normalizeRole(row.rol),
     sede_id: row.sede_id || null,
@@ -124,12 +144,22 @@ router.post('/login', async (req, res, next) => {
       return res.status(400).json({ error: 'Ingresa un número de DNI válido (8 dígitos) para iniciar sesión.' });
     }
 
+    const loginColumns = ['email', 'correo', 'telefono', 'celular'];
+    const availableLoginColumns = (
+      await Promise.all(
+        loginColumns.map(async (column) => ((await hasColumn('usuarios', column)) ? column : null))
+      )
+    ).filter(Boolean);
+    const identifierConditions = buildLoginIdentifierConditions(availableLoginColumns);
+    if (identifierConditions.length === 0) {
+      throw new Error('La tabla usuarios no tiene una columna de correo o teléfono para iniciar sesión.');
+    }
+
     const { rows } = await query(
       `SELECT u.*, u.rol::text AS rol, s.nombre AS sede_nombre
          FROM usuarios u
          LEFT JOIN sedes s ON s.id = u.sede_id
-        WHERE LOWER(u.email) = LOWER($1)
-           OR TRIM(u.telefono) = $1
+        WHERE ${identifierConditions.join('\n           OR ')}
         LIMIT 1`,
       [identifier]
     );
@@ -139,14 +169,7 @@ router.post('/login', async (req, res, next) => {
     }
 
     let user = rows[0];
-    const storedHash = (user.password_hash || '').toString();
-    let validPassword = false;
-    if (storedHash.startsWith('$2a$') || storedHash.startsWith('$2b$') || storedHash.startsWith('$2y$')) {
-      validPassword = await bcrypt.compare(password, storedHash);
-    } else {
-      validPassword = password === storedHash;
-    }
-
+    const validPassword = await verifyStoredPassword(password, user);
     if (!validPassword) {
       return res.status(401).json({ error: 'Credenciales inválidas.' });
     }
@@ -527,5 +550,7 @@ router.isValidClientPhone = isValidClientPhone;
 router.normalizeDni = normalizeDni;
 router.isValidDni = isValidDni;
 router.resolveGoogleMxStatus = resolveGoogleMxStatus;
+router.buildLoginIdentifierConditions = buildLoginIdentifierConditions;
+router.verifyStoredPassword = verifyStoredPassword;
 
 module.exports = router;

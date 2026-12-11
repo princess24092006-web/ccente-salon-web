@@ -1,5 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const bcrypt = require('bcryptjs');
 
 const { normalizeRole, isAdminRole, isStaffManagerRole, isValidRole } = require('../src/utils/roles');
 const { requireRole } = require('../src/middleware/auth.middleware');
@@ -369,6 +370,25 @@ test('authRoutes valida celular real, expone GET /check-email y resuelve MX de G
   assert.equal(authRoutes.isValidDni('00000000'), false);
   assert.equal(authRoutes.isValidDni('1234567'), false);
   assert.equal(authRoutes.isValidDni('123456789'), false);
+});
+
+test('authRoutes busca por columnas alternativas y verifica bcrypt desde password o password_hash', async () => {
+  const conditions = authRoutes.buildLoginIdentifierConditions([
+    'correo',
+    'celular',
+  ]);
+  assert.deepEqual(conditions, [
+    "LOWER(BTRIM(COALESCE(u.correo::text, ''))) = LOWER($1)",
+    "BTRIM(COALESCE(u.celular::text, '')) = $1",
+  ]);
+  assert.deepEqual(authRoutes.buildLoginIdentifierConditions(['email', 'telefono']), [
+    "LOWER(BTRIM(COALESCE(u.email::text, ''))) = LOWER($1)",
+    "BTRIM(COALESCE(u.telefono::text, '')) = $1",
+  ]);
+
+  const hash = await bcrypt.hash('Admin1234', 4);
+  assert.equal(await authRoutes.verifyStoredPassword('Admin1234', { password: hash }), true);
+  assert.equal(await authRoutes.verifyStoredPassword('incorrecta', { password_hash: hash }), false);
 });
 
 test('db resolveSslConfig activa SSL para DATABASE_URL remoto y lo omite en localhost', () => {
