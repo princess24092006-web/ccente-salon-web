@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCENTE Salon Spa · Estudio Capilar de Lujo en Huancayo</title>
+  <meta
+    name="description"
+    content="Alisados orgánicos, tratamientos capilares, tintes, mechas y cortes de diseño en Huancayo (Sede Centro y Sede El Tambo). Reserva por WhatsApp 952374069."
+  />
+  <link rel="icon" type="image/png" href="../../assets/images/logo_ccente.png" />
+  <link rel="alternate icon" type="image/png" href="../favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700;800&family=Source+Code+Pro:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <!-- HEADER STICKY: Logo + máx. 5 enlaces + 1 CTA primario -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" aria-label="CCENTE Salon Spa Inicio">
+        <div class="brand-logo-box">
+          <img
+            src="../../assets/images/logo_ccente.png"
+            alt="Logo CCENTE Salon Spa"
+            class="brand-logo-img hidden"
+            data-ccente-logo
+          />
+          <span class="brand-monogram" aria-hidden="true">C</span>
+        </div>
+        <div class="brand-fallback-text">
+          <span class="brand-name">CCENTE</span>
+          <span class="brand-tag">SALON SPA · CABELLO</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#servicios" class="nav-link">Servicios</a>
+        <a href="#antes-despues" class="nav-link">Antes / Después</a>
+        <a href="#galeria" class="nav-link">Galería</a>
+        <a href="#testimonios" class="nav-link">Testimonios</a>
+        <a href="#sedes" class="nav-link">Sedes</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="header-reserve-btn" type="button" class="btn btn-gold">Reservar</button>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="mobile-toggle"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer hidden">
+      <a href="#servicios" class="mobile-nav-link">Servicios</a>
+      <a href="#antes-despues" class="mobile-nav-link">Antes / Después</a>
+      <a href="#galeria" class="mobile-nav-link">Galería</a>
+      <a href="#testimonios" class="mobile-nav-link">Testimonios</a>
+      <a href="#sedes" class="mobile-nav-link">Sedes</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO CON TITULAR ORIENTADO A BENEFICIOS -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">HUANCAYO · SEDE CENTRO &amp; SEDE EL TAMBO</span>
+          <h1>Alisados de seda y colorimetría capilar que devuelven vida, brillo y suavidad a tu cabello.</h1>
+          <p class="hero-sub">
+            Especialistas dedicadas al 100% a la salud capilar femenina: keratina orgánica libre de formol,
+            laceados, bio-cauterización, tintes, balayage y cortes de diseño en un estudio privado de lujo.
+          </p>
+          <div class="hero-cta-row">
+            <button id="hero-reserve-btn" type="button" class="btn btn-gold btn-lg">
+              Reservar Cita Capilar
+            </button>
+            <a href="#servicios" class="btn btn-outline btn-lg">Ver Carta y Precios</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong class="mono">0% Formol</strong>
+              <span>Fórmulas orgánicas capilares</span>
+            </div>
+            <div class="metric-item">
+              <strong class="mono">2 Sedes</strong>
+              <span>Centro y El Tambo · Huancayo</span>
+            </div>
+            <div class="metric-item">
+              <strong class="mono">5 Sellos</strong>
+              <span>Programa de fidelidad CCENTE</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-showcase" aria-label="Especialidad de la casa">
+          <div class="hero-frame">
+            <span class="frame-pill">PROTOCOLO ESTRELLA DEL ATELIER</span>
+            <h2>Ritual Seda &amp; Brillo Espejo</h2>
+            <p>
+              Diagnóstico personalizado según la porosidad de tu fibra capilar, sellado térmico controlado
+              y acabado sedoso sin dañar puntas ni cuero cabelludo.
+            </p>
+            <ul class="frame-list">
+              <li>✓ Alisado Keratina Orgánica y Botox Capilar</li>
+              <li>✓ Colorimetría: Balayage Dorado, Tintes y Mechas</li>
+              <li>✓ Hidratación profunda y Corte con Brushing</li>
+            </ul>
+            <div class="frame-foot">
+              <div>
+                <span class="muted-label">WhatsApp Directo</span>
+                <a href="https://wa.me/51952374069" target="_blank" rel="noopener" class="mono gold-link">
+                  952 374 069
+                </a>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm js-open-reserve">
+                Consultar horario →
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICIOS CON PRECIOS EN TABS -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">CARTA EXCLUSIVA DE CABELLO</span>
+            <h2>Servicios Capilares &amp; Tarifas</h2>
+            <p class="section-sub">
+              Elige tu categoría y consulta precios en Soles (<span class="mono">S/</span>), duración estimada e imagen de cada tratamiento.
+            </p>
+          </div>
+          <div class="sede-switch" id="public-sede-filter" role="group" aria-label="Filtrar precios por sede">
+            <button type="button" class="sede-btn active" data-sede="">Todas las sedes</button>
+          </div>
+        </div>
+
+        <div class="tabs-bar" id="service-tabs" role="tablist" aria-label="Categorías de servicios capilares">
+          <button type="button" class="tab-btn active" data-cat="Alisados" role="tab" aria-selected="true">
+            Alisados
+          </button>
+          <button type="button" class="tab-btn" data-cat="Tratamientos" role="tab" aria-selected="false">
+            Tratamientos
+          </button>
+          <button type="button" class="tab-btn" data-cat="Botox" role="tab" aria-selected="false">
+            Botox
+          </button>
+          <button type="button" class="tab-btn" data-cat="Color" role="tab" aria-selected="false">
+            Color
+          </button>
+          <button type="button" class="tab-btn" data-cat="Mechas" role="tab" aria-selected="false">
+            Mechas
+          </button>
+          <button type="button" class="tab-btn" data-cat="Corte" role="tab" aria-selected="false">
+            Corte
+          </button>
+          <button type="button" class="tab-btn" data-cat="Maquillaje" role="tab" aria-selected="false">
+            Maquillaje
+          </button>
+          <button type="button" class="tab-btn" data-cat="Peinado" role="tab" aria-selected="false">
+            Peinado
+          </button>
+          <button type="button" class="tab-btn" data-cat="" role="tab" aria-selected="false">
+            Ver Todos
+          </button>
+        </div>
+
+        <div id="services-grid" class="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- SLIDER ANTES / DESPUÉS INTERACTIVO -->
+    <section id="antes-despues" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">RESULTADOS REALES EN CABELLO</span>
+            <h2>Antes y Después: Transformación Capilar</h2>
+            <p class="section-sub">
+              Desliza la línea dorada para comparar la textura y luminosidad lograda en una sola sesión.
+            </p>
+          </div>
+          <div class="ba-presets" id="ba-presets">
+            <button type="button" class="tab-btn active" data-preset="keratina">Alisado Keratina Orgánica</button>
+            <button type="button" class="tab-btn" data-preset="balayage">Balayage &amp; Bio-Cauterización</button>
+          </div>
+        </div>
+
+        <div class="ba-layout">
+          <div id="ba-stage" class="ba-stage">
+            <div class="ba-layer ba-after" id="ba-after-layer">
+              <div class="ba-visual ba-visual-after">
+                <svg viewBox="0 0 640 400" aria-hidden="true" class="ba-svg">
+                  <defs>
+                    <linearGradient id="hairAfterGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#2a221d"/>
+                      <stop offset="45%" stop-color="#D4BBA9"/>
+                      <stop offset="70%" stop-color="#6e5645"/>
+                      <stop offset="100%" stop-color="#19161a"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="640" height="400" fill="#121218"/>
+                  <path d="M180,30 C250,15 390,15 460,30 C505,120 515,250 485,390 L155,390 C125,250 135,120 180,30 Z" fill="url(#hairAfterGrad)" opacity="0.88"/>
+                  <path d="M210,35 C225,150 220,270 198,390" stroke="#F3E5D8" stroke-width="3" fill="none" opacity="0.55"/>
+                  <path d="M295,25 C305,155 302,275 292,390" stroke="#F3E5D8" stroke-width="4" fill="none" opacity="0.65"/>
+                  <path d="M385,30 C375,155 380,275 405,390" stroke="#D4BBA9" stroke-width="3" fill="none" opacity="0.6"/>
+                </svg>
+              </div>
+              <span class="ba-badge ba-badge-after" id="ba-after-label">DESPUÉS · Brillo espejo y sellado sedoso</span>
+            </div>
+
+            <div class="ba-layer ba-before" id="ba-before-layer" style="width: 50%;">
+              <div class="ba-visual ba-visual-before">
+                <svg viewBox="0 0 640 400" aria-hidden="true" class="ba-svg">
+                  <rect width="640" height="400" fill="#0B0B0E"/>
+                  <path d="M160,40 C130,110 210,160 140,240 C190,295 130,340 165,390 L475,390 C505,335 450,280 495,220 C440,150 505,100 470,40 Z" fill="#232129"/>
+                  <path d="M195,45 Q175,115 215,180 T185,320 T205,390" stroke="#575361" stroke-width="2.5" fill="none"/>
+                  <path d="M300,45 Q335,125 275,205 T325,330 T295,390" stroke="#686373" stroke-width="2.5" fill="none"/>
+                  <path d="M405,45 Q435,110 385,185 T425,315 T395,390" stroke="#575361" stroke-width="2.5" fill="none"/>
+                </svg>
+              </div>
+              <span class="ba-badge ba-badge-before" id="ba-before-label">ANTES · Frizz y porosidad alta</span>
+            </div>
+
+            <div id="ba-divider" class="ba-divider" style="left: 50%;">
+              <span class="ba-handle" aria-hidden="true">⇄</span>
+            </div>
+            <input
+              id="ba-range"
+              type="range"
+              min="8"
+              max="92"
+              value="50"
+              aria-label="Comparador Antes y Después de transformación capilar"
+            />
+          </div>
+
+          <div class="ba-info card">
+            <h3 id="ba-title">Alisado Keratina Orgánica (0% Formol)</h3>
+            <p id="ba-desc" class="muted">
+              Alinea la fibra capilar, elimina hasta un 95% del frizz y aporta suavidad inmediata desde la raíz hasta las puntas con duración de 4 a 6 meses.
+            </p>
+            <div class="ba-specs">
+              <div><span class="spec-lbl">Duración sesión</span><strong id="ba-dur" class="mono">150 min</strong></div>
+              <div><span class="spec-lbl">Desde</span><strong id="ba-price" class="mono">S/ 220.00</strong></div>
+              <div><span class="spec-lbl">Disponible en</span><strong>Centro &amp; El Tambo</strong></div>
+            </div>
+            <button id="ba-reserve-btn" type="button" class="btn btn-gold btn-full">
+              Reservar Este Tratamiento
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEED GRID EDITORIAL -->
+    <section id="galeria" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">FEED DEL ESTUDIO · @CCENTESALONSPA</span>
+            <h2>Galería de Acabados Capilares</h2>
+            <p class="section-sub">
+              Cada imagen cargada en nuestro catálogo y nuestros looks de autor en cabello liso, ondas, mechas y tratamientos.
+            </p>
+          </div>
+          <a href="https://wa.me/51952374069?text=Hola%20CCENTE%20Salon%20Spa%2C%20quiero%20asesor%C3%ADa%20capilar" target="_blank" rel="noopener" class="btn btn-outline">
+            Enviar foto de mi cabello por WhatsApp
+          </a>
+        </div>
+
+        <div id="feed-grid" class="feed-grid"></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS REALES -->
+    <section id="testimonios" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">CLIENTAS EN HUANCAYO</span>
+            <h2>Lo que dicen quienes confían su cabello a CCENTE</h2>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="card testimonial-card">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p>
+              “Me hice el alisado de keratina orgánica en la Sede Centro y salí sin ardor ni olor fuerte.
+              A los cuatro meses mi cabello sigue dócil y con muchísimo brillo natural.”
+            </p>
+            <footer>
+              <strong>Lucía Fernández</strong>
+              <span>Alisado Keratina Orgánica · Sede Centro</span>
+            </footer>
+          </article>
+
+          <article class="card testimonial-card">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p>
+              “Buscaba un balayage beige sin que se maltrate mi cabello fino. En El Tambo hicieron
+              diagnóstico previo y me aplicaron bio-cauterización; el tono quedó impecable.”
+            </p>
+            <footer>
+              <strong>Valeria Huamán</strong>
+              <span>Balayage &amp; Bio-Cauterización · Sede El Tambo</span>
+            </footer>
+          </article>
+
+          <article class="card testimonial-card">
+            <div class="stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p>
+              “La puntualidad de la agenda y la atención de las estilistas son excelentes. Ya voy
+              acumulando 7 sellos en mi tarjeta de fidelidad para mi tratamiento capilar.”
+            </p>
+            <footer>
+              <strong>Gabriela Torres</strong>
+              <span>Corte Diseño &amp; Botox Capilar · Sede Centro</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEDES Y BANDA CTA FINAL -->
+    <section id="sedes" class="section">
+      <div class="container">
+        <div class="sedes-grid" id="sedes-cards"></div>
+
+        <div class="final-cta-band">
+          <div>
+            <span class="eyebrow">TU PRÓXIMO RITUAL CAPILAR</span>
+            <h2>Agenda tu fecha y hora hoy en CCENTE Salon Spa</h2>
+            <p>
+              Atención personalizada en Sede Centro (Jr. Arequipa 313) y Sede El Tambo (Jr. Libertad 330).
+              Consulta disponibilidad real o escríbenos directo al WhatsApp <strong class="mono">952374069</strong>.
+            </p>
+          </div>
+          <div class="final-cta-actions">
+            <button type="button" class="btn btn-gold btn-lg js-open-reserve">Reservar Cita</button>
+            <a
+              href="https://wa.me/51952374069?text=Hola%20CCENTE%20Salon%20Spa%2C%20deseo%20reservar%20una%20cita%20capilar"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-outline btn-lg"
+            >
+              WhatsApp 952374069
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong class="footer-brand">CCENTE Salon Spa</strong>
+        <p class="muted">
+          Estudio especializado exclusivamente en cabello: alisados orgánicos, laceados, tratamientos de recuperación,
+          colorimetría y cortes de diseño en Huancayo.
+        </p>
+      </div>
+      <div>
+        <h4>Nuestras Sedes</h4>
+        <p class="muted">Sede Centro: Jr. Arequipa 313 – Huancayo</p>
+        <p class="muted">Sede El Tambo: Jr. Libertad 330 – El Tambo</p>
+        <p class="muted">Horario: Lun a Sáb · 09:00 a 20:00</p>
+      </div>
+      <div>
+        <h4>Contacto &amp; Portal</h4>
+        <p>
+          WhatsApp oficial:
+          <a href="https://wa.me/51952374069" target="_blank" rel="noopener" class="gold-link mono">
+            952374069 (51952374069)
+          </a>
+        </p>
+        <p style="margin-top: 8px;">
+          <a href="../admin/" class="gold-link">Acceso Panel Administradora →</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL RESERVAR CON FECHA Y HORA -->
+  <div id="reserve-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reserve-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">RESERVA CAPILAR</span>
+          <h3 id="reserve-modal-title">Reserva tu Fecha y Hora</h3>
+        </div>
+        <button id="reserve-close-btn" type="button" class="btn-icon" aria-label="Cerrar modal">&times;</button>
+      </div>
+
+      <form id="reserve-form" class="form-stack">
+        <div class="grid-2">
+          <label class="field">
+            <span>Sede *</span>
+            <select id="res-sede" required></select>
+          </label>
+          <label class="field">
+            <span>Servicio capilar *</span>
+            <select id="res-servicio" required></select>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>Fecha deseada *</span>
+            <input id="res-fecha" type="date" class="mono" required />
+          </label>
+          <label class="field">
+            <span>Estilista</span>
+            <select id="res-estilista">
+              <option value="">Cualquiera disponible</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field">
+          <span>Horarios disponibles *</span>
+          <div id="res-slots-grid" class="slots-grid"></div>
+          <input id="res-hora" type="hidden" required />
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>Tu nombre completo *</span>
+            <input id="res-nombre" type="text" placeholder="Ej. Lucía Fernández" required />
+          </label>
+          <label class="field">
+            <span>Tu celular / WhatsApp *</span>
+            <input id="res-telefono" type="tel" class="mono" placeholder="952374069" required />
+          </label>
+        </div>
+
+        <div class="modal-summary" id="res-summary-box"></div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-gold btn-lg btn-full">
+            Confirmar por WhatsApp (952374069)
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
