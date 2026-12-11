@@ -391,16 +391,52 @@ test('authRoutes busca por columnas alternativas y verifica bcrypt desde passwor
   assert.equal(await authRoutes.verifyStoredPassword('incorrecta', { password_hash: hash }), false);
 });
 
-test('db resolveSslConfig activa SSL para DATABASE_URL remoto y lo omite en localhost', () => {
+test('db configura SSL en producción y Render, y lo omite en localhost de desarrollo', () => {
   const db = require('../src/config/db');
-  const prevSsl = process.env.DB_SSL;
-  delete process.env.DB_SSL;
+  const envKeys = [
+    'NODE_ENV',
+    'DB_HOST',
+    'DB_SSL',
+    'DB_SSL_REJECT_UNAUTHORIZED',
+    'DATABASE_URL',
+  ];
+  const previousEnv = new Map(envKeys.map((key) => [key, process.env[key]]));
 
-  assert.deepEqual(
-    db.resolveSslConfig('postgresql://user:pass@dpg-xyz.oregon-postgres.render.com/ccente'),
-    { rejectUnauthorized: false }
-  );
-  assert.equal(db.resolveSslConfig('postgresql://user:pass@localhost:5432/ccente'), false);
+  try {
+    process.env.NODE_ENV = 'production';
+    process.env.DB_HOST = 'localhost';
+    process.env.DB_SSL = 'false';
+    process.env.DB_SSL_REJECT_UNAUTHORIZED = 'true';
+    process.env.DATABASE_URL =
+      'postgresql://user:pass@localhost:5432/ccente?sslmode=disable';
 
-  if (prevSsl !== undefined) process.env.DB_SSL = prevSsl;
+    const productionConfig = db.buildPoolConfig();
+    assert.deepEqual(productionConfig.ssl, { rejectUnauthorized: false });
+    assert.equal(new URL(productionConfig.connectionString).searchParams.has('sslmode'), false);
+
+    process.env.NODE_ENV = 'development';
+    process.env.DB_HOST = 'dpg-test.oregon-postgres.render.com';
+    process.env.DATABASE_URL = '';
+    assert.deepEqual(db.buildPoolConfig().ssl, { rejectUnauthorized: false });
+
+    process.env.DB_HOST = 'localhost';
+    process.env.DB_SSL = '';
+    assert.deepEqual(
+      db.resolveSslConfig('postgresql://user:pass@dpg-test.oregon-postgres.render.com/ccente'),
+      { rejectUnauthorized: false }
+    );
+    assert.deepEqual(
+      db.resolveSslConfig('postgresql://user:pass@localhost:5432/ccente?sslmode=require'),
+      { rejectUnauthorized: false }
+    );
+    assert.equal(
+      db.resolveSslConfig('postgresql://user:pass@localhost:5432/ccente'),
+      false
+    );
+  } finally {
+    for (const [key, value] of previousEnv) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
 });
